@@ -1,6 +1,11 @@
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title></title>
-<style type="text/css">body{font-family:Arial,sans-serif;background:#f4f7fb;padding:20px;max-width:1200px;margin:auto}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPH Capstone Review Planner</title>
+<style type="text/css">
+body{font-family:Arial,sans-serif;background:#f4f7fb;padding:20px;max-width:1200px;margin:auto}
 .section{background:#fff;border:1px solid #d9e3f0;border-radius:8px;padding:20px;margin-bottom:20px}
 h1,h2{color:#0021A5}
 label{display:block;font-weight:bold;margin:10px 0 5px}
@@ -28,79 +33,67 @@ fieldset{border:none;padding:0;margin:0}
 legend{font-weight:bold;color:#0021A5;padding:0;margin-bottom:5px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 </style>
+</head>
+<body>
 <main>
 <h1>MPH Capstone Review Planner</h1>
-
 <div class="section"><label for="studentName">Student Name</label> <input id="studentName" type="text" /> <label for="email">UF Email</label> <input id="email" type="email" /> <label for="rq">Research Question</label><textarea id="rq"></textarea>
-
 <h2>PICO Framework</h2>
 <label for="p">Population (P)</label><textarea id="p"></textarea> <label for="i">Intervention / Exposure (I)</label><textarea id="i"></textarea> <label for="c">Comparison (C)</label><textarea id="c"></textarea> <label for="o">Outcome (O)</label><textarea id="o"></textarea>
-
 <fieldset><legend>Citation Tracking Strategy</legend>
-
 <div class="radio-row"><label><input checked="checked" name="ct" type="radio" value="Backward Citation Tracking" />Backward Citation Tracking</label> <label><input name="ct" type="radio" value="Forward Citation Tracking" />Forward Citation Tracking</label> <label><input name="ct" type="radio" value="Both Forward and Backward Citation Tracking" />Both Forward and Backward Citation Tracking</label> <label><input name="ct" type="radio" value="Undecided" />Undecided</label></div>
 </fieldset>
-
 <div class="note"><strong>Backward citation tracking</strong> reviews references of key articles. <strong>Forward citation tracking</strong> identifies newer articles that cite key articles.</div>
 <label for="bibDatabases">Bibliographic Databases to Search</label>
-
 <div class="note">Please consult the <a href="https://guides.uflib.ufl.edu/HSCLdatabases" rel="noopener" target="_blank">UF HSCL Databases Guide (opens in a new tab)</a> to identify relevant databases for your search.</div>
 <textarea id="bibDatabases" placeholder="e.g., PubMed, Embase, Web of Science"></textarea> <label for="greySources">Grey Literature Sources to Search</label><textarea id="greySources"></textarea> <label for="limits">Search Limits</label><textarea id="limits"></textarea></div>
-
 <div class="section">
 <h2>Database Search Tracking</h2>
 <button onclick="addDB()" type="button">+ Add Database</button>
-
 <table>
-	<thead>
-		<tr>
-			<th scope="col">Database Name</th>
-			<th scope="col">Search Strategy</th>
-			<th scope="col">Limits</th>
-			<th scope="col">Results</th>
-			<th scope="col">Duplicates Removed</th>
-			<th scope="col">Total Added</th>
-			<th scope="col">Date</th>
-			<th scope="col"><span class="sr-only">Actions</span></th>
-		</tr>
-	</thead>
-	<tbody id="dbbody">
-	</tbody>
+<thead>
+<tr>
+<th scope="col">Database Name</th>
+<th scope="col">Search Strategy</th>
+<th scope="col">Limits</th>
+<th scope="col">Results</th>
+<th scope="col">Duplicates Removed</th>
+<th scope="col">Total Added</th>
+<th scope="col">Date</th>
+<th scope="col"><span class="sr-only">Actions</span></th>
+</tr>
+</thead>
+<tbody id="dbbody">
+</tbody>
 </table>
 </div>
-
 <div class="section">
 <h2>Grey Literature Tracking</h2>
 <button onclick="addGrey()" type="button">+ Add Source</button>
-
 <table>
-	<thead>
-		<tr>
-			<th scope="col">Website/Source</th>
-			<th scope="col">Search Strategy</th>
-			<th scope="col">Date</th>
-			<th scope="col">Identified</th>
-			<th scope="col">Included</th>
-			<th scope="col">Notes</th>
-			<th scope="col"><span class="sr-only">Actions</span></th>
-		</tr>
-	</thead>
-	<tbody id="greybody">
-	</tbody>
+<thead>
+<tr>
+<th scope="col">Website/Source</th>
+<th scope="col">Search Strategy</th>
+<th scope="col">Date</th>
+<th scope="col">Identified</th>
+<th scope="col">Included</th>
+<th scope="col">Notes</th>
+<th scope="col"><span class="sr-only">Actions</span></th>
+</tr>
+</thead>
+<tbody id="greybody">
+</tbody>
 </table>
 </div>
-
 <div class="section">
 <h2>Screening Summary</h2>
 <label for="identified">Total Records Identified</label> <input id="identified" placeholder="Total Records Identified" type="number" /> <label for="dedup">After Deduplication</label> <input id="dedup" placeholder="After Deduplication" type="number" /> <label for="fulltext">Full Text Reviewed</label> <input id="fulltext" placeholder="Full Text Reviewed" type="number" /> <label for="included">Articles Included</label> <input id="included" placeholder="Articles Included" type="number" /></div>
-
 <div class="section"><label><input id="consult" type="checkbox" /> I would like a consultation with the Public Health Liaison Librarian </label>
-
 <div id="booking" style="display:none">
 <div class="note"><a href="https://outlook.office365.com/owa/calendar/UFBookingsforCourtneyPyche@uflorida.onmicrosoft.com/bookings/?ismsaljsauthenabled" rel="noopener" target="_blank">Schedule a Consultation (opens in a new tab) </a></div>
 </div>
 </div>
-
 <div class="section"><button onclick="generateDoc()">Generate Planning Document</button><button onclick="emailDoc()">Email your librarian this planning document</button><button onclick="exportWord()">Export Word</button><button onclick="exportPDF()">Export PDF</button></div>
 </main>
 <script>
@@ -119,7 +112,6 @@ function addDB(){
     <td><button class="remove" type="button" onclick="this.closest('tr').remove()">Remove</button></td>
   `;
 }
-
 function addGrey(){
   const b=document.getElementById('greybody');
   if(b.rows.length>=10)return alert('Maximum 10');
@@ -134,13 +126,11 @@ function addGrey(){
     <td><button class="remove" type="button" onclick="this.closest('tr').remove()">Remove</button></td>
   `;
 }
-
 document.addEventListener('DOMContentLoaded',()=>{
   addDB();
   addGrey();
   document.getElementById('consult').onchange=e=>document.getElementById('booking').style.display=e.target.checked?'block':'none';
 });
-
 function generateDoc(){
   let t='MPH CAPSTONE REVIEW PLAN\n\n';
   t+='Name: '+studentName.value+'\nEmail: '+email.value+'\n\nResearch Question:\n'+rq.value+'\n\n';
@@ -148,7 +138,6 @@ function generateDoc(){
   t+='Consultation Requested: '+(consult.checked?'Yes':'No')+'\n';
   window.generated=t;
 }
-
 function emailDoc(){
   generateDoc();
   const recipient = encodeURIComponent(email.value || '');
@@ -156,7 +145,6 @@ function emailDoc(){
   const body = encodeURIComponent(window.generated || '');
   window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
 }
-
 function exportWord(){
   generateDoc();
   const a=document.createElement('a');
@@ -164,7 +152,6 @@ function exportWord(){
   a.download='MPH_Capstone_Plan.doc';
   a.click();
 }
-
 function exportPDF(){
   generateDoc();
   const w=window.open('');
@@ -172,3 +159,5 @@ function exportPDF(){
   w.print();
 }
 </script>
+</body>
+</html>
